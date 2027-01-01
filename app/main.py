@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from sqlmodel import Session
 
 from app.core.config import settings
-from app.core.database import create_db_and_tables, engine
+from app.core.database import engine
 from app.core.seed import seed_default_roles
 from app.routers.members import router as members_router
 from app.routers.roles import router as roles_router
@@ -13,7 +13,6 @@ from app.routers.roles import router as roles_router
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    create_db_and_tables()
     with Session(engine) as session:
         seed_default_roles(session)
     yield
