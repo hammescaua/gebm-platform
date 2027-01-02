@@ -10,6 +10,7 @@ from app.core.seed import seed_default_roles
 from app.routers.meetings import router as meetings_router
 from app.routers.members import router as members_router
 from app.routers.roles import router as roles_router
+from app.routers.tasks import router as tasks_router
 
 
 @asynccontextmanager
@@ -29,6 +30,7 @@ app = FastAPI(
 app.include_router(roles_router)
 app.include_router(members_router)
 app.include_router(meetings_router)
+app.include_router(tasks_router)
 
 
 @app.get("/health", tags=["Health"])
