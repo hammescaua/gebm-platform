@@ -7,6 +7,7 @@ from sqlmodel import Session
 from app.core.config import settings
 from app.core.database import engine
 from app.core.seed import seed_default_roles
+from app.routers.events import router as events_router
 from app.routers.meetings import router as meetings_router
 from app.routers.members import router as members_router
 from app.routers.roles import router as roles_router
@@ -31,6 +32,7 @@ app.include_router(roles_router)
 app.include_router(members_router)
 app.include_router(meetings_router)
 app.include_router(tasks_router)
+app.include_router(events_router)
 
 
 @app.get("/health", tags=["Health"])
